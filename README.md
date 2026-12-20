@@ -183,6 +183,12 @@ The following workflows were tested through the dashboard:
 - Refreshed the browser and verified that saved data remained available.
 - Checked required-field validation by attempting to submit an incomplete form.
 
+- Tested the deployed application through the Vercel live demo.
+- Verified adding, editing and deleting internship applications.
+- Verified search and status filtering.
+- Confirmed that application data persisted after refreshing the website.
+- Verified communication between the deployed frontend, backend and MongoDB database. 
+
 ## AI-Assisted Development Experience
 
 AI tools were used as development assistance during project development for understanding concepts, generating implementation guidance, and troubleshooting.
