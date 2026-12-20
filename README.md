@@ -1,6 +1,12 @@
 # InternTrack – Internship Application Management System
 
-InternTrack is a MERN stack web application designed to help students manage and track their internship applications in one place.
+InternTrack is a MERN stack web application designed to help students manage and track their internship applications in one place. It provides a centralized dashboard to organize applications, monitor their progress, and manage interview details.
+
+## Live Demo
+
+- **Frontend:** https://intern-track-olive.vercel.app/
+- **Backend:** Hosted on Render.
+- **Database:** MongoDB Atlas.
 
 ## Features
 
@@ -15,6 +21,7 @@ InternTrack is a MERN stack web application designed to help students manage and
 - Add additional notes to applications.
 - Store application data in MongoDB.
 - Validate required form fields.
+- Handle invalid requests and API errors.
 
 ## Technologies Used
 
@@ -24,6 +31,7 @@ InternTrack is a MERN stack web application designed to help students manage and
 - **Node.js** – JavaScript runtime
 - **Mongoose** – MongoDB object modelling
 - **CSS** – Frontend styling
+- **Vite** – Frontend development and build tool
 
 ## Project Architecture
 
@@ -54,7 +62,8 @@ InternTrack/
 │   │   ├── index.css
 │   │   └── main.jsx
 │   ├── public/
-│   └── package.json
+│   ├── package.json
+│   └── vite.config.js
 ├── .gitignore
 └── README.md
 ```
@@ -67,28 +76,32 @@ InternTrack/
 - MongoDB Atlas account or local MongoDB installation
 - Git
 
-### 1. Clone the repository
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/khushi23p/InternTrack.git
 cd InternTrack
 ```
 
-### 2. Set up the backend
+### 2. Set Up the Backend
+
+Open a terminal and run:
 
 ```bash
 cd backend
 npm install
 ```
 
-Create a `.env` file inside the backend folder:
+Create a `.env` file inside the `backend` folder and add:
 
 ```env
 PORT=5000
 MONGO_URI=your_mongodb_connection_string
 ```
 
-Replace the placeholder with your own MongoDB connection string. Never commit your `.env` file or database credentials.
+Replace the placeholder with your own MongoDB connection string.
+
+**Important:** Never upload your `.env` file or database credentials to GitHub.
 
 Start the backend:
 
@@ -96,19 +109,30 @@ Start the backend:
 npm run dev
 ```
 
-Backend runs at `http://localhost:5000`.
+The backend runs locally at:
 
-### 3. Set up the frontend
+`http://localhost:5000`
 
-Open another terminal from the project root:
+### 3. Set Up the Frontend
+
+Open another terminal from the project root and run:
 
 ```bash
 cd frontend
 npm install
+```
+
+Start the frontend:
+
+```bash
 npm run dev
 ```
 
-Open the local URL displayed by Vite, usually `http://localhost:5173`.
+Open the local URL displayed by Vite, usually:
+
+`http://localhost:5173`
+
+For local development, the frontend uses the local backend API by default. For deployment, configure the `VITE_API_URL` environment variable with the backend API URL.
 
 ## API Endpoints
 
@@ -119,8 +143,17 @@ Open the local URL displayed by Vite, usually `http://localhost:5173`.
 | PUT | `/api/internships/:id` | Update an application |
 | DELETE | `/api/internships/:id` | Delete an application |
 
-## Testing
+## Deployment
 
+The application is deployed using:
+
+- **Frontend:** Vercel
+- **Backend:** Render
+- **Database:** MongoDB Atlas
+
+The frontend communicates with the deployed backend through the configured API URL.
+
+## Testing
 
 ### Backend API Testing
 
@@ -137,7 +170,6 @@ The backend CRUD API endpoints were tested using PowerShell HTTP requests.
 - **Nonexistent DELETE ID:** Returned HTTP 404 with an "Internship not found" message.
 
 All the above tests passed.
-
 
 ### Frontend Testing
 
@@ -159,8 +191,6 @@ The suggested code and changes were reviewed and tested during development to un
 
 ## Code0 Usage
 
-Code0 activities will be documented honestly as they are completed.
-
 One repository-analysis activity was performed:
 
 - **Task:** Analyse the InternTrack GitHub repository structure.
@@ -168,19 +198,19 @@ One repository-analysis activity was performed:
 - **Independent verification:** Checked the local project files and confirmed that the frontend initially contained the Vite starter application.
 - **Outcome:** Identified the remaining frontend implementation work.
 
-Additional Code0 activities will be added after they are genuinely completed and independently verified.
+Additional Code0 activities will be documented after they are genuinely completed and independently verified.
 
 ## Known Limitations
 
 - Authentication and user accounts are not currently implemented.
-- The application is designed for local development and has not yet been deployed.
+- The application does not yet support multiple users.
 - Further edge-case testing and improvements may be added.
 
 ## Future Improvements
 
 - User authentication and individual application dashboards.
-- Deployment for public access.
 - Additional dashboard insights and application statistics.
+- Improved security and access control.
 
 ## Author
 
