@@ -121,6 +121,7 @@ Open the local URL displayed by Vite, usually `http://localhost:5173`.
 
 ## Testing
 
+
 ### Backend API Testing
 
 The backend CRUD API endpoints were tested using PowerShell HTTP requests.
@@ -129,6 +130,14 @@ The backend CRUD API endpoints were tested using PowerShell HTTP requests.
 - **GET:** Retrieved saved records.
 - **PUT:** Updated an application's details and status.
 - **DELETE:** Deleted an internship record.
+- **POST Validation:** Verified that missing company names are rejected.
+- **Invalid Status:** Verified that unsupported application statuses are rejected.
+- **Invalid PUT ID:** Returned HTTP 400 with an "Invalid internship ID" message.
+- **Invalid DELETE ID:** Returned HTTP 400 with an "Invalid internship ID" message.
+- **Nonexistent DELETE ID:** Returned HTTP 404 with an "Internship not found" message.
+
+All the above tests passed.
+
 
 ### Frontend Testing
 
