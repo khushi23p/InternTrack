@@ -6,11 +6,15 @@ InternTrack is a MERN stack web application designed to help students manage and
 
 - Add new internship applications.
 - View all saved applications.
-- Update application details and status.
+- Edit application details and status.
 - Delete internship records.
-- Track application status: Applied, Interview, Selected, and Rejected.
-- Store interview dates and additional notes.
+- Search applications by company name or job role.
+- Filter applications by status.
+- Dashboard statistics for total applications, Applied, Interview, Selected, and Rejected.
+- Track application dates and interview dates.
+- Add additional notes to applications.
 - Store application data in MongoDB.
+- Validate required form fields.
 
 ## Technologies Used
 
@@ -18,16 +22,18 @@ InternTrack is a MERN stack web application designed to help students manage and
 - **Express.js** – Backend framework
 - **React.js** – Frontend library
 - **Node.js** – JavaScript runtime
+- **Mongoose** – MongoDB object modelling
 - **CSS** – Frontend styling
 
 ## Project Architecture
 
 The application follows the MERN stack architecture:
 
-1. React frontend handles the user interface.
-2. Express.js and Node.js handle backend APIs.
+1. React frontend handles the user interface and user interactions.
+2. Express.js and Node.js handle backend API requests.
 3. MongoDB stores internship application records.
 4. Mongoose manages database models and operations.
+5. The frontend communicates with the backend using HTTP requests.
 
 ## Project Structure
 
@@ -43,6 +49,10 @@ InternTrack/
 │   └── package.json
 ├── frontend/
 │   ├── src/
+│   │   ├── App.jsx
+│   │   ├── App.css
+│   │   ├── index.css
+│   │   └── main.jsx
 │   ├── public/
 │   └── package.json
 ├── .gitignore
@@ -78,7 +88,7 @@ PORT=5000
 MONGO_URI=your_mongodb_connection_string
 ```
 
-Replace the placeholder with your own MongoDB connection string.
+Replace the placeholder with your own MongoDB connection string. Never commit your `.env` file or database credentials.
 
 Start the backend:
 
@@ -90,7 +100,7 @@ Backend runs at `http://localhost:5000`.
 
 ### 3. Set up the frontend
 
-Open another terminal:
+Open another terminal from the project root:
 
 ```bash
 cd frontend
@@ -111,29 +121,60 @@ Open the local URL displayed by Vite, usually `http://localhost:5173`.
 
 ## Testing
 
+### Backend API Testing
+
 The backend CRUD API endpoints were tested using PowerShell HTTP requests.
 
-- POST – Created an internship record.
-- GET – Retrieved saved records.
-- PUT – Updated an application's status and notes.
-- DELETE – Deleted an internship record.
+- **POST:** Created an internship record.
+- **GET:** Retrieved saved records.
+- **PUT:** Updated an application's details and status.
+- **DELETE:** Deleted an internship record.
+
+### Frontend Testing
+
+The following workflows were tested through the dashboard:
+
+- Added an internship application.
+- Edited an existing application and changed its status.
+- Searched by company name and job role.
+- Filtered applications by status.
+- Deleted an application.
+- Refreshed the browser and verified that saved data remained available.
+- Checked required-field validation by attempting to submit an incomplete form.
 
 ## AI-Assisted Development Experience
 
-AI development tools were used as coding assistance during project development. Suggestions were reviewed and tested to understand the implementation and verify the results.
+AI tools were used as development assistance during project development for understanding concepts, generating implementation guidance, and troubleshooting.
+
+The suggested code and changes were reviewed and tested during development to understand their functionality.
 
 ## Code0 Usage
 
-This section will document 3–5 actual Code0 activities, including the task performed, how Code0 assisted, independent verification, and the outcome.
+Code0 activities will be documented honestly as they are completed.
+
+One repository-analysis activity was performed:
+
+- **Task:** Analyse the InternTrack GitHub repository structure.
+- **Code0 assistance:** Helped identify the existing backend structure, API endpoints, and frontend features that were still needed.
+- **Independent verification:** Checked the local project files and confirmed that the frontend initially contained the Vite starter application.
+- **Outcome:** Identified the remaining frontend implementation work.
+
+Additional Code0 activities will be added after they are genuinely completed and independently verified.
 
 ## Known Limitations
 
 - Authentication and user accounts are not currently implemented.
-- The application is under development.
-- Further frontend functionality and testing are in progress.
+- The application is designed for local development and has not yet been deployed.
+- Further edge-case testing and improvements may be added.
+
+## Future Improvements
+
+- User authentication and individual application dashboards.
+- Deployment for public access.
+- Additional dashboard insights and application statistics.
 
 ## Author
 
 **Khushi Prajapati**
 
-GitHub: [khushi23p](https://github.com/khushi23p)
+GitHub: https://github.com/khushi23p
